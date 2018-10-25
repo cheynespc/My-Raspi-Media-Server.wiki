@@ -19,7 +19,40 @@
 * 2 Terra Byte Hard Disk
 
 
+***
+Step one 
+Thanks to techwiztime for how I got this first part working.
+[TechwizTime Torrent Box youtube video](https://www.youtube.com/watch?v=5OFnqLuYZy8)
+
+
+
+Download latest raspberry pi image available from raspbian. I have used in this tutorial Rasbian stretch Lite.
+
+Format SD Card and burn the image using Win32diskimg or Etcher.
+Remove SD card from reader and then reinsert card once more to see a list of files on the root of memory card.
+Add a new file called ssh (with no extention) to the root of SD.
+Insert the memory card into raspi and connect network cable and power in that order.
+Login to PI using a SSH client e.g. Terminal or Putty.
+
+sudo apt-get update
+
+sudo apt-get upgrade
+
+sudo apt install openvpn -y
+Sudo wget https://www.privateinternetaccess.com/openvpn/openvpn.zip 
+Sudo unzip openvpn.zip
+Cd openvpn
+Sudo nano login.conf
+	Add 2 lines, 
+	first line vpn-login
+	Second line password
+Ctrl+x y enter
+Sudo cp AU\ Sydney.ovpn Sydney.conf
+
+
+
 ### Configure Deluge to Run on Startup
+
 Before we leave the Deluge setup, there is one final detail to attend to. We need to set up the Deluge daemon and WebUI to run automatically when our Raspberry Pi boots up. To do so simply and without the fuss of editing more complicated init files and settings, we’ll simple annotate the rc.local file. Run the following command in a Terminal to do so.
 
 `sudo nano /etc/rc.local`
@@ -27,6 +60,7 @@ Before we leave the Deluge setup, there is one final detail to attend to. We nee
 With the rc.local file loaded, add the following lines to the end of the file. Note: you do not need to add the the second command ending in “deluge-web” if you are not using the WebGUI. This may also be a good place to add your VPN program, if you’re using one.
 
 # Start Deluge on boot:
+
 `sudo -u pi /usr/bin/python /usr/bin/deluged &`
 `sudo -u pi /usr/bin/python /usr/bin/deluge-web &`
 
