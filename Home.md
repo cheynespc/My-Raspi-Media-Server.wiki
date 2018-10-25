@@ -3,6 +3,6 @@
 
 ## Media Server - Deluge - Sonarr - Radarr - Jackett - DLNA - OpenVPN - Socks5 - Ombi.
 
-cheynespc@gmail.com
+
 
 
