@@ -3,38 +3,30 @@ Raspberry Pi  + VPN, Socks5 Proxy, Deluge, Jackett, MiniDLNA, Sonarr, Radarr, Li
 
 
 
-Hardware Needed
+**Hardware Needed**
 
-	• Raspberry Pi 3B
+* Raspberry Pi 3B
+* USB Hard Drive
 
-	• USB Hard Drive
+**Services from this device Available**
 
-Services from this device Available
-
-	• Samba Share HDD
-
-	• Deluge Torrent Server
-
-	• DLNA media server
-
-	• Movie Torrent Server
-
-	• TV Torrent Server
-
-	• Music Torrent Server
-
-	• Torrent Provider Indexer TorzNAB Server 
-
-	• VPN Secured Internet access for Downloading
+* Samba Share HDD
+* Deluge Torrent Server
+* DLNA media server
+* Movie Torrent Server
+* TV Torrent Server
+* Music Torrent Server
+* Torrent Provider Indexer TorzNAB Server 
+* VPN Secured Internet access for Downloading
 
 
 
 Firstly a big thanks to techwiztime for the inspiration and tutorial for how I got this first part working
 See:
 
-Best Raspberry Pi Torrentbox Downloader With Deluge, Raspbian, OpenVPN, SAMBA Shares and USB HDD
+https://www.youtube.com/watch?v=5OFnqLuYZy8
 
-
+# Setting it up.
 
 Download latest raspberry pi image available from raspbian. I have used in this tutorial Rasbian stretch Lite.
 
@@ -55,7 +47,7 @@ I'm using PIA (Private Internet Access) as my VPN of choice. It allows for Socks
 
 
 
-Install Openvpn.
+# Install Openvpn.
 
 	sudo apt install openvpn -y
 	
@@ -130,7 +122,7 @@ Your IP should be different from your real exernal ip you can check this by goin
 
 
 
-Setup USB HDD for use with raspberry pi. Using EXT4 file system.
+# Setup USB HDD for use with raspberry pi. Using EXT4 file system.
 
 	sudo parted /dev/sda
 
@@ -189,7 +181,7 @@ After reboot check to see if the USB HDD automatically booted
 
 
 
-Install and configure Deluge
+# Install and configure Deluge
 
 You can simply install deluge from the terminal using the package manager.
 
@@ -242,7 +234,7 @@ Back in putty (terminal) add the following media folders for completed files dow
 	
 	
 
-Configure Deluge to Run on Startup
+# Configure Deluge to Run on Startup
 
 Before we leave the Deluge setup, there is one final detail to attend to. We need to set up the Deluge daemon and WebUI to run automatically when our Raspberry Pi boots up. To do so simply and without the fuss of editing more complicated init files and settings, we’ll simple annotate the rc.local file. Run the following command in a Terminal to do so.
 
@@ -262,7 +254,7 @@ With the rc.local file loaded, add the following lines to the end of the file. N
 	
 
 
-Install Mono
+# Install Mono
 
 Add the Mono repository to your system
 
@@ -290,7 +282,7 @@ The package mono-devel should be installed to compile code.
 
 
 
-Install Sonar
+# Install Sonar
 
 Add Sonarr's repository to your software source
 
@@ -349,7 +341,7 @@ Start Sonarr Service
 	
 	
 
-Install Radarr
+# Install Radarr
 
 
  grab the radarr release from here. Copy the link location then go back to PuTTy or your SSH client.
@@ -403,7 +395,7 @@ Radarr Will now be accessable on your web browser at http://YOUR-WEB-ADDRESS:787
 
 
 
-MiniDLNA
+# MiniDLNA
 
 
 MiniDLNA is a lightweight media server designed to support the DLNA and UPnP protocols. This works pretty nicely with almost any device you may want to consume media content on and it’s so lightweight it’s an ideal match for the Pi.
@@ -443,7 +435,7 @@ MiniDLNA streams 1080p to XBoxes, Playstations, Smart TVs and other computers
 
 
 
-Install TorzNab Indexer - Jackett
+# Install TorzNab Indexer - Jackett
 
 Jackett works as a proxy server: it translates queries from apps (Sonarr, Radarr, SickRage, CouchPotato, Mylar, DuckieTV, etc) into tracker-site-specific http queries, parses the html response, then sends results back to the requesting software. This allows for getting recent uploads (like RSS) and performing searches. Jackett is a single repository of maintained indexer scraping & translation logic - removing the burden from other apps.
 
@@ -474,7 +466,7 @@ To get all Jackett indexers including their capabilities you can use t=indexers 
 Set startup
 
 
-Request server for all users - Ombi
+# Request server for all users - Ombi
 
 
 	
